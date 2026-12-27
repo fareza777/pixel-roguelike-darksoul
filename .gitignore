@@ -19,3 +19,12 @@ desktop.ini
 # One-off art patch scripts kept out of the repo
 tools/art/patch2.mjs
 tools/art/patch_knight.mjs
+
+# Android build output and local signing material
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/keystore/
+android/keystore.properties
+dist/

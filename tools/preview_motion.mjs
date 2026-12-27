@@ -63,11 +63,11 @@ async function strip(files, out, size, cols) {
 function frameName(tag, i) { return `${FRAMES}/${tag}-${i}.png`; }
 
 try {
-  await b.send("Page.navigate", { url: "http://127.0.0.1:8123/" });
+  await b.send("Page.navigate", { url: `${process.env.ASHEN_BASE || "http://127.0.0.1:8123"}/` });
   await b.waitFor(() => window.__ASHEN && window.__ASHEN.game.mode === "title" && !!window.__ASHEN.images.knight, 20000);
   await sleep(600);
-  await b.key("Enter", "Enter", 55, 13);
-  await b.waitFor(() => window.__ASHEN.game.mode === "play");
+  await b.eval(() => window.__ASHEN.startRun("keep"));
+  await b.waitFor(() => window.__ASHEN.game.mode === "play" && window.__ASHEN.game.roomId === "gatehouse");
   await sleep(300);
   await b.eval(() => {
     document.getElementById("hud").style.visibility = "hidden";

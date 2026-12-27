@@ -124,6 +124,19 @@ export class Browser {
     });
   }
 
+  async touch(type, points = []) {
+    await this.send("Input.dispatchTouchEvent", {
+      type,
+      touchPoints: points.map((p, i) => ({ id: p.id ?? i, x: p.x, y: p.y, radiusX: 2, radiusY: 2, force: 1 })),
+    });
+  }
+
+  async tap(x, y) {
+    await this.touch("touchStart", [{ x, y }]);
+    await new Promise((r) => setTimeout(r, 60));
+    await this.touch("touchEnd", []);
+  }
+
   async screenshot(name, full = false) {
     const params = { format: "png", fromSurface: true, captureBeyondViewport: false };
     if (!full) {

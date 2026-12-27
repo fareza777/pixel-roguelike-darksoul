@@ -76,6 +76,10 @@ export class DungeonAudio {
     this.resume();
   }
 
+  suspend() {
+    if (this.ctx && this.ctx.state === "running") this.ctx.suspend();
+  }
+
   resume() {
     if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
   }

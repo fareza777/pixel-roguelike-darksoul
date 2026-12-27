@@ -31,7 +31,7 @@ const b = await launch();
 const results = {};
 
 try {
-  await b.send("Page.navigate", { url: "http://127.0.0.1:8123/" });
+  await b.send("Page.navigate", { url: `${process.env.ASHEN_BASE || "http://127.0.0.1:8123"}/` });
   await b.waitFor(() => window.__ASHEN && window.__ASHEN.game.mode === "title" && !!window.__ASHEN.images.knight, 20000, "title ready");
   await sleep(900);
   const layout = await b.eval(() => {
@@ -41,8 +41,8 @@ try {
   console.log("layout", layout);
   await b.screenshot(`${OUT}/01-title.png`);
 
-  await b.key(...K.enter);
-  await b.waitFor(() => window.__ASHEN.game.mode === "play", 5000, "run start");
+  await b.eval(() => window.__ASHEN.startRun("keep"));
+  await b.waitFor(() => window.__ASHEN.game.mode === "play" && window.__ASHEN.game.roomId === "gatehouse", 5000, "run start");
   await sleep(1400);
   await b.screenshot(`${OUT}/02-start.png`);
   const start = await b.eval(() => {

@@ -16,10 +16,10 @@ async function press(code, key, vk) { await b.key(code, key, 45, vk); }
 const ledgerOpen = () => b.eval(() => !document.getElementById("ledger").classList.contains("hide"));
 
 try {
-  await b.send("Page.navigate", { url: "http://127.0.0.1:8123/" });
+  await b.send("Page.navigate", { url: `${process.env.ASHEN_BASE || "http://127.0.0.1:8123"}/` });
   await b.waitFor(() => window.__ASHEN && window.__ASHEN.game.mode === "title" && !!window.__ASHEN.images.knight, 20000);
-  await press("Enter", "Enter", 13);
-  await b.waitFor(() => window.__ASHEN.game.mode === "play");
+  await b.eval(() => window.__ASHEN.startRun("keep"));
+  await b.waitFor(() => window.__ASHEN.game.mode === "play" && window.__ASHEN.game.roomId === "gatehouse");
   await sleep(400);
 
   await press("KeyI", "i", 73);

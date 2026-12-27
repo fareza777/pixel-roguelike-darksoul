@@ -62,12 +62,17 @@ const ICONS = [
     line(g, 8, 8, 11, 5, PAL.green[3]);
     line(g, 8, 8, 5, 5, PAL.green[3]);
   },
-  // green orb
+  // rime star
   (g) => {
-    paint(g, ellipsePts(9, 7, 4.6, 4.6, 12), PAL.green, { outline: PAL.green[0], mid: PAL.green[2], light: PAL.green[4], dark: PAL.green[1], hi: PAL.green[5] });
-    put(g, 7, 5, PAL.green[5]); put(g, 10, 8, PAL.green[2]);
-    limb(g, [6, 10], [3, 14], 1.4, 0.4, PAL.green, { outline: PAL.green[0], mid: PAL.green[2], bevel: false });
-    put(g, 2, 15, PAL.green[1]);
+    const pts = [
+      [8, 1], [9, 6], [14, 4], [11, 8], [14, 12], [9, 10],
+      [8, 15], [7, 10], [2, 12], [5, 8], [2, 4], [7, 6],
+    ];
+    paint(g, pts, PAL.blue, { outline: PAL.blue[0], mid: PAL.blue[2], light: PAL.blue[3], dark: PAL.blue[1] });
+    line(g, 8, 3, 8, 12, PAL.blue[4]);
+    put(g, 8, 8, "#e8ffff");
+    put(g, 7, 8, PAL.blue[4]); put(g, 9, 8, PAL.blue[3]);
+    put(g, 8, 2, "#e8ffff"); put(g, 13, 5, PAL.blue[4]); put(g, 3, 5, PAL.blue[3]);
   },
   // skull
   (g) => {

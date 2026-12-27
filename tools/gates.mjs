@@ -379,21 +379,21 @@ const usedIds = new Set([...js.matchAll(/getElementById\("([^"]+)"\)/g)].map((m)
 for (const id of usedIds) ok(htmlIds.has(id), `game.mjs element #${id} exists in index.html`);
 ok(usedIds.size >= 40, `HUD and ledger wiring covers >= 40 elements (${usedIds.size})`);
 ok(html.includes('class="screen ledger hide"'), "ledger overlay exists in the stage");
-ok(html.includes("THE KNIGHT'S LEDGER") && html.includes("OATHBOUND SET"), "ledger presents the knight and the oathbound set");
+ok(html.includes("THE KNIGHT'S LEDGER") && html.includes('id="ledgerSetName"'), "ledger presents the knight and the live set banner");
 ok(/data-tab="relics"/.test(html) && /data-tab="gear"/.test(html), "ledger has relic and equipment tabs");
 ok(html.includes('id="ledgerSlots"') && html.includes('id="ledgerDetail"') && html.includes('id="ledgerGrid"'), "ledger exposes slots, collection and detail panes");
 ok(css.includes(".ledger-figure") && css.includes('url("assets/art/knight.png")'), "ledger shows the hand-drawn knight figure");
 ok(css.includes("grid-template-columns: repeat(2, minmax(0, 1fr))"), "relic collection grid cannot squeeze its second column");
 ok(/function openLedger\(/.test(js) && /function closeLedger\(/.test(js), "ledger has open and close handlers");
 ok(js.includes('game.mode === "ledger"') && js.includes('game.mode = "ledger"'), "ledger freezes the world while open");
-ok(js.includes("EQUIPMENT.map") && js.includes("RELICS.map(ledgerRelicCard)"), "ledger renders relics and equipment from data");
+ok(js.includes("SLOT_IDS.map") && js.includes("RELICS.map(ledgerRelicCard)"), "ledger renders relics and equipment from data");
 ok(js.includes("KeyI") && js.includes('game.mode === "paused"'), "ledger opens from play and pause with I");
 const cssUrls = [...css.matchAll(/url\("([^"]+)"\)/g)].map((m) => m[1]).filter((u) => !/^data:|^https?:/.test(u));
 for (const u of cssUrls) ok(existsSync(resolve(gameDir, u)), `CSS asset exists: ${u}`);
-for (const f of ["js/game.mjs", "js/level.mjs", "js/audio.mjs", "index.html", "style.css"]) {
+for (const f of ["js/game.mjs", "js/level.mjs", "js/audio.mjs", "js/skills.mjs", "index.html", "style.css"]) {
   ok(existsSync(resolve(gameDir, f)), `runtime file exists: ${f}`);
 }
-const checksJs = ["game/js/game.mjs", "game/js/level.mjs", "game/js/audio.mjs"].map((f) =>
+const checksJs = ["game/js/game.mjs", "game/js/level.mjs", "game/js/audio.mjs", "game/js/skills.mjs"].map((f) =>
   spawnSync(process.execPath, ["--check", resolve(ROOT, f)], { encoding: "utf8" }));
 ok(checksJs.every((r) => r.status === 0), "all runtime modules pass node --check");
 
